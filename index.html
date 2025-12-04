@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The City Breathes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ===================== START SCREEN ===================== -->
+<div id="start-screen" class="screen">
+    <div class="start-box">
+        <h1 class="game-title">THE CITY BREATHES</h1>
+        <button id="start-button" class="primary-btn">Start Game</button>
+    </div>
+</div>
+
+<!-- ===================== PLAYER COUNT MODAL ===================== -->
+<div id="player-count-modal" class="modal hidden">
+    <div class="modal-content">
+        <h2>Select Number of Players</h2>
+
+        <div class="radio-group">
+            <label><input type="radio" name="player-count" value="2"> 2 Players</label>
+            <label><input type="radio" name="player-count" value="3"> 3 Players</label>
+            <label><input type="radio" name="player-count" value="4"> 4 Players</label>
+        </div>
+
+        <button id="confirm-player-count" class="primary-btn">Continue</button>
+        <button id="back-player-count" class="secondary-btn">Back</button>
+    </div>
+</div>
+
+<!-- ===================== PLAYER NAME ENTRY ===================== -->
+<div id="player-name-modal" class="modal hidden">
+    <div class="modal-content scroll-container">
+        <h2>Enter Player Names</h2>
+        <div id="player-name-fields"></div>
+
+        <button id="confirm-player-names" class="primary-btn">Continue</button>
+        <button id="back-player-names" class="secondary-btn">Back</button>
+    </div>
+</div>
+
+<!-- ===================== MODE SELECT ===================== -->
+<div id="mode-modal" class="modal hidden">
+    <div class="modal-content">
+        <h2>Select Game Mode</h2>
+
+        <div class="mode-card mode-select" data-mode="Strategy">
+            <h3>Strategy</h3>
+            <p>You choose every tile.</p>
+        </div>
+
+        <div class="mode-card mode-select" data-mode="Random">
+            <h3>Random</h3>
+            <p>You place a tile chosen by the game.</p>
+        </div>
+
+        <button id="back-mode" class="secondary-btn">Back</button>
+    </div>
+</div>
+
+<!-- ===================== INFO MODAL ===================== -->
+<div id="info-modal" class="modal hidden">
+    <div class="modal-content scroll-container">
+        <h2 id="info-title"></h2>
+        <div id="info-body"></div>
+        <button id="info-close" class="primary-btn">Back to Game</button>
+    </div>
+</div>
+
+<!-- ===================== ENDGAME ===================== -->
+<div id="endgame-modal" class="modal hidden">
+    <div class="modal-content scroll-container">
+        <h2>Final Scores</h2>
+        <div id="endgame-summary"></div>
+        <button id="restart-btn" class="primary-btn">Restart Game</button>
+    </div>
+</div>
+
+<!-- ===================== GAME CONTAINER ===================== -->
+<div id="game-container" class="hidden">
+
+    <div id="board"></div>
+
+    <div id="sidebar">
+        <h2 id="turn-label">Turn 1</h2>
+        <h3 id="player-label">Player</h3>
+
+        <div class="stats-box">
+            <p>ECO: <span id="eco-score">0</span></p>
+            <p>HAP: <span id="hap-score">0</span></p>
+            <p>POL: <span id="pol-score">0</span></p>
+        </div>
+
+        <div id="random-indicator" class="hidden random-box">
+            Random Tile: <span id="random-tile-label"></span>
+        </div>
+
+        <h3 id="tile-header">Select Tile</h3>
+        <div id="tile-buttons" class="tile-select"></div>
+
+        <h3>Actions</h3>
+        <button id="btn-rules" class="sidebar-btn">Rules</button>
+        <button id="btn-tiles" class="sidebar-btn">Tile Reference</button>
+        <button id="btn-turnlog" class="sidebar-btn">Turn Log</button>
+
+        <button id="btn-undo" class="sidebar-btn">Undo</button>
+        <button id="btn-reset" class="sidebar-btn">Reset</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
