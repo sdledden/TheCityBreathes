@@ -459,10 +459,26 @@ function updateSidebar() {
 
 document.getElementById("btn-rules").onclick = () => {
     showInfo("Rules", `
-        <p>Each turn, place one tile on the board.</p>
-        <p>Tiles affect economy, happiness, and pollution.</p>
-        <p>Adjacent tiles may create bonuses or penalties.</p>
-        <p>Events occur when pollution hits thresholds.</p>
+        <p><strong>Starting Stats:</strong><br>
+        Every player begins with: ECO 5, HAP 5, POL 3.</p>
+
+        <p><strong>How to Play:</strong><br>
+        On your turn, place one tile on the board. The tile immediately affects your Economy, Happiness, and Pollution.</p>
+
+        <p><strong>Tile Effects:</strong><br>
+        Each tile has base effects. Some tiles also create adjacency bonuses or penalties when placed next to certain types.</p>
+
+        <p><strong>Adjacency:</strong><br>
+        Bonuses and penalties from adjacency apply to the <em>current player</em> who placed the tile.</p>
+
+        <p><strong>Turns:</strong><br>
+        After placing a tile, update your stats, check for event triggers, and end your turn. Play continues clockwise.</p>
+
+        <p><strong>Events:</strong><br>
+        When a player’s Pollution reaches 5, 10, or 15, they must draw a random Event card. Events may help or harm your stats.</p>
+
+        <p><strong>End of Game:</strong><br>
+        The game ends when the board is full (25 tiles). Each player’s score is calculated from their final stats and any bonuses.</p>
     `);
 };
 
@@ -473,14 +489,16 @@ document.getElementById("btn-tiles").onclick = () => {
         🏘 <strong>Residential</strong>: +1 HAP<br>
         🛒 <strong>Commerce</strong>: +2 ECO, +1 POL<br>
         🏥 <strong>Public Service</strong>: +2 HAP<br>
-        🚗 <strong>Road</strong>: +1 ECO + network bonus<br><br>
+        🚗 <strong>Road</strong>: +1 ECO when placed, plus +1 ECO for every directly connected Road segment in the same continuous chain<br><br>
 
         <strong>Adjacency Rules (bonuses go to the current player):</strong><br>
         • Park next to Residential: +1 HAP<br>
         • Industry next to Residential: -1 HAP<br>
-        • Commerce next to Public Service: +1 HAP
+        • Commerce next to Public Service: +1 HAP<br>
+        • Road networks grow by adjacency: each orthogonally adjacent Road increases the network size and boosts the ECO bonus
     `);
 };
+
 
 document.getElementById("btn-turnlog").onclick = () => {
     let html = "";
